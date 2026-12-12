@@ -5145,18 +5145,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
     <button class="im-close" type="button" id="imclose">닫기</button>
   </div>
 </div>
-<script>
-/* 허브로 돌아갈 때도 ?me=1 을 유지 — 조회수 제외가 왕복에서 끊기지 않게 (2026-12-10) */
-(function(){
-  try {
-    var meOn = /[?&]me=1/.test(location.search) || (typeof statOff === 'function' && statOff());
-    if (!meOn) return;
-    document.querySelectorAll('a[data-hub-back]').forEach(function(a){
-      a.href = a.getAttribute('data-hub-back') + '?me=1';
-    });
-  } catch(e){}
-})();
-</script>
 <style>
 /* ── 카드 슬림화(2번안) 2026-12-11 ─────────────────────────────
    이름 오른쪽 영업중 배지 · 진료과목 줄 제거 · 동 이름만 · 시간은 더보기 안으로 */
@@ -5613,23 +5601,8 @@ main{padding-top:9px;padding-bottom:30px}
 })();
 </script>
 <script>
-/* 허브로 돌아갈 때도 ?me=1 을 유지 — 조회수 제외가 왕복에서 끊기지 않게 (2026-12-12) */
-function passQuery(url){
-  try{
-    if (!/[?&]me=1/.test(location.search) && !(typeof statOff === 'function' && statOff())) return url;
-    return url + (url.indexOf('?') < 0 ? '?' : '&') + 'me=1';
-  }catch(e){ return url; }
-}
-(function(){
-  try {
-    document.querySelectorAll('a[data-hub-back]').forEach(function(a){
-      a.href = passQuery(a.getAttribute('data-hub-back'));
-    });
-  } catch(e){}
-})();
-</script>
-<script>
-/* 허브로 돌아갈 때도 ?me=1 을 유지 — 조회수 제외가 왕복에서 끊기지 않게 (2026-12-12) */
+/* 허브로 돌아갈 때도 ?me=1 을 유지 — 조회수 제외가 왕복에서 끊기지 않게
+   (2026-12-12 정리: 예전 두 블록을 이 하나로 합침) */
 function passQuery(url){
   try{
     if (!/[?&]me=1/.test(location.search) && !(typeof statOff === 'function' && statOff())) return url;
