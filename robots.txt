@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://seosan-info.github.io/gimcheon/sitemap.xml
+Sitemap: https://today-local.com/gimcheon/sitemap.xml
